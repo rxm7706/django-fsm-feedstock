@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-fsm
+  version: "5.0.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-fsm/django_fsm-${{ version }}.tar.gz
+  sha256: 37782ac37ac07d74831cd21563be5fb112f0c9f994da7e01c3f93b2700a8669c
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django >=1.6
+
+tests:
+  - python:
+      imports:
+        - django_fsm
+      pip_check: true
+      python_version: ${{ python_min }}.*
+about:
+  license: MIT
+  license_file: LICENSE
+  summary: Django friendly finite state machine support
+  description: django-fsm adds simple declarative states management for django models.
+  homepage: http://github.com/kmmbvnr/django-fsm
+  repository: http://github.com/kmmbvnr/django-fsm
+  documentation: http://github.com/kmmbvnr/django-fsm
+
+extra:
+  recipe-maintainers:
+    - cshaley
+    - rxm7706
+    - sannykr
